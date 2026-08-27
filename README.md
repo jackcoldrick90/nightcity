@@ -1,5 +1,8 @@
 # Night City
 
+**[Play it](https://nightcity.jackcoldrick.com/)**  ·  write-up at
+[jackcoldrick.com/nightcity](https://jackcoldrick.com/nightcity.html)
+
 A side-scrolling pixel-art city that is about 99% a still painting. You walk
 right, and the place quietly gets on with being alive around you: windows go out
 in towers a mile away, a lamp stutters, a car crosses a gap between buildings,
