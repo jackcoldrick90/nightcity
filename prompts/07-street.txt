@@ -1,0 +1,43 @@
+# 07 - Street
+# RUN THIS 3 TIMES, varying the arrangement.
+# SAVE THE IMAGES AS:  raw/street_0.png,  raw/street_1.png,  raw/street_2.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+A city pavement and road seen straight on, filling the bottom of the image.
+Everything above row 904 is fully transparent — no buildings, no sky, no kerb,
+nothing.
+
+Rows 904 to 936: pavement in #201d38, with thin vertical paving joints in
+#16142b every 44 pixels.
+Rows 936 to 944: a kerb edge in #2e2a4a running the full width.
+Rows 944 to 1024: asphalt road in #16142b, with a dashed centre line in #2e2a4a
+— dashes 24 pixels long with 32-pixel gaps, on row 984.
+
+No cars, no manhole covers, no puddles, no markings other than the centre line.
+The paving joints and road dashes must not touch the leftmost 32 or rightmost
+32 pixels — end them clear of both edges.

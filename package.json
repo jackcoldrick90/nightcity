@@ -1,0 +1,15 @@
+{
+  "name": "nightcity",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A layered pixel-art side-scroller: one living night city, 90% still.",
+  "scripts": {
+    "dev": "python3 tools/serve.py 5174",
+    "art": "python3 tools/placeholder_art.py",
+    "lights": "python3 tools/extract_lights.py",
+    "frames": "python3 tools/extract_frames.py",
+    "prompts": "python3 tools/build_prompts.py",
+    "sound-prompts": "python3 tools/build_sound_prompts.py",
+    "conform": "python3 tools/conform_all.py"
+  }
+}

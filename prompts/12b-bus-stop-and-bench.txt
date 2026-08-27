@@ -1,0 +1,52 @@
+# 12b - Bus stop and bench
+# SAVE THE IMAGE AS:  raw/furniture.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+Two separate objects, side by side on one fully transparent background, on a
+strict grid: cells at columns 0-223 and 224-447. Everything from column 448
+rightwards is transparent.
+
+Both are flat side-on elevations, drawn at a logical size of 56 by 46 pixels
+per cell, and both stand on the bottom edge of their own cell — no ground, no
+kerb, no shadow drawn beneath them.
+
+Cell 1: a bus shelter. A flat roof panel in #2e2a4a supported on two thin
+upright posts, with a back panel of dark glass in #16142b between them, and a
+small rectangular timetable panel in #211d3a mounted on the back panel at
+head height. Roughly 42 pixels tall — taller than a person. On the left post,
+a bus stop flag: a small plain rectangle in #2e2a4a projecting sideways at the
+top of the post. No lettering, no route numbers, no symbols on it.
+
+Cell 2: a park bench in side elevation, about 31 pixels long and 15 tall: a
+horizontal seat and a slatted back, on two simple end supports, all in
+#2e2a4a with #211d3a for the shadowed slats. Simple slats only, no ironwork,
+no scrollwork, no armrest detail.
+
+Flat colour only. No metal, no chrome, no bevels, no gradients, no
+reflections, no highlights, no perspective, no 3D, no text. These are objects
+seen at night from across a street, not products in a catalogue.

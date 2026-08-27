@@ -1,0 +1,50 @@
+# 13 - Character sheet
+# SAVE THE IMAGE AS:  raw/main_character.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+A pixel-art character sprite sheet on a fully transparent background: a person
+in a dark coat, seen from the side, facing right.
+
+Five rows of poses, each row a separate animation, with at least 60 pixels of
+empty vertical space between rows and at least 40 pixels of empty horizontal
+space between poses. Poses within a row must not touch or overlap each other.
+
+Row 1 — idle, 4 poses: standing, breathing.
+Row 2 — walk, 6 poses: one full two-step walk cycle.
+Row 3 — run, 6 poses: one full two-step run cycle, leaning forward.
+Row 4 — jump, 4 poses: crouch, launch, airborne tuck, landing.
+Row 5 — reaching out with one hand, 2 poses: starting to reach, fully extended.
+
+The character is exactly 128 pixels tall from the sole of the foot to the top
+of the head, in every single pose. **The feet must sit on exactly the same
+horizontal line in every pose in every row.** Only the limbs change between
+poses within a row — the torso and head must be drawn identically, in the same
+position, unless the pose genuinely requires otherwise.
+
+No shadows, no ground, no floor line, no glow, no motion lines, no captions, no
+labels, no numbers, no frame borders or grid lines of any kind.

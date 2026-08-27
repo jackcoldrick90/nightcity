@@ -1,0 +1,43 @@
+# 08 - Foreground
+# RUN THIS 2 TIMES, varying the arrangement.
+# SAVE THE IMAGES AS:  raw/fg_0.png,  raw/fg_1.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+A sparse foreground silhouette strip, on a fully transparent background.
+Everything above row 976 is transparent.
+
+Rows 976 to 1024: a simple railing silhouette in #0a0818 — a horizontal rail
+8 pixels thick along row 976, with vertical posts 4 pixels wide every 64
+pixels dropping to the bottom of the image.
+
+In one version, add a single silhouetted bin or bollard in #0a0818, about 40
+pixels wide and 80 tall, standing on the bottom edge, positioned well away from
+both side edges.
+
+Pure silhouette — one flat colour, no detail, no highlights, no texture.
+Leave the leftmost 32 and rightmost 32 pixels empty.

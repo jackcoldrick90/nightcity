@@ -1,0 +1,55 @@
+# 15 - Rooftop sign
+# SAVE THE IMAGE AS:  raw/roofsign.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+Four frames of the same rooftop sign, side by side on one fully transparent
+background, on a strict grid: frames at columns 0-79, 80-159, 160-239,
+240-319. Everything from column 320 rightwards is transparent.
+
+Each frame is a flat, simple, side-on silhouette of a sign standing on a roof,
+drawn at a logical size of 20 by 18 pixels. Bottom half: an open lattice
+support frame in flat #16142b — a few crossed struts, nothing more, with the
+night sky showing through the gaps. Top half: a plain rectangular sign panel
+in flat #211d3a sitting on that frame, with a single horizontal lit bar across
+the middle of the panel.
+
+Frame 1: the lit bar in #ff5fa2.
+Frame 2: the lit bar in #4fe3ff.
+Frame 3: the bar unlit — the panel and lattice are unchanged, only the bar
+goes dark.
+Frame 4: the bar lit in #ff5fa2 across its left half only; the right half dark.
+
+**The lattice and the panel must be pixel-for-pixel identical in all four
+frames.** Only the bar changes. Copy the first frame exactly and change
+nothing else.
+
+Flat silhouette only. Two flat colours for the structure and one for the bar.
+No metal, no bevels, no rivets, no bolts, no highlights, no shading, no
+gradients, no reflections, no perspective, no 3D. This is a distant object at
+night seen as a shape, not a machine seen up close. No text, no letters, no
+numbers, no logos. No glow, no halo, no light spilling onto anything.

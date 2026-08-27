@@ -1,0 +1,43 @@
+# 09 - Lamp
+# SAVE THE IMAGE AS:  raw/lamp.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+Two versions of the same street lamp, side by side on one fully transparent
+background, on a strict grid: the first occupying columns 0 to 31, the second
+columns 32 to 63. Everything from column 64 rightwards is transparent.
+
+The lamp is a thin vertical post in #2e2a4a, 8 pixels wide and 160 tall,
+standing on the bottom of its cell, with a small horizontal lamp head at the
+top.
+
+The two versions are pixel-for-pixel identical except for the lamp head: unlit
+#1e1a35 in the first, lit #ffb54a in the second. The post, the head housing and
+everything else must be identical between them. No glow around the lit one.
+
+Draw the subject as large as it will go, filling most of the canvas. It is
+reduced to its final size afterwards, so bigger is better here.

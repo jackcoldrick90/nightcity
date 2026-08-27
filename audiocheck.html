@@ -1,0 +1,115 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Night City — audio check</title>
+<style>
+  body { background:#12102a; color:#e8f0ff; font:14px/1.6 ui-monospace,Menlo,monospace;
+         margin:0; padding:2rem; }
+  h1 { font-size:1rem; letter-spacing:.1em; color:#8ad4ff; margin:0 0 1.5rem; }
+  button { font:inherit; background:#ff5fa2; color:#12102a; border:0; padding:.9rem 2rem;
+           cursor:pointer; font-weight:bold; letter-spacing:.05em; }
+  #out { margin-top:1.5rem; white-space:pre-wrap; }
+  .pass { color:#7ce38b; } .fail { color:#ff7b72; } .warn { color:#ffd98a; }
+  .row { padding:.15rem 0; border-bottom:1px solid #241f45; }
+</style>
+<h1>NIGHT CITY — AUDIO CHECK</h1>
+<button id="go">RUN THE TEST</button>
+<div id="out"></div>
+<script>
+const FILES = [
+  ['music',    'assets/audio/neon_shadows.mp3'],
+  ['ambience', 'assets/audio/city_ambience.mp3'],
+  ['siren',    'assets/audio/police_siren.mp3'],
+];
+const SRC = FILES[0][1];
+const out = document.getElementById('out');
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const say = (label, ok, detail) => {
+  const cls = ok === true ? 'pass' : ok === false ? 'fail' : 'warn';
+  const mark = ok === true ? 'PASS' : ok === false ? 'FAIL' : '····';
+  out.insertAdjacentHTML('beforeend',
+    `<div class="row"><span class="${cls}">${mark}</span>  ${esc(label)}` +
+    (detail ? `\n        <span class="${cls}">${esc(detail)}</span>` : '') + `</div>`);
+};
+
+document.getElementById('go').addEventListener('click', async () => {
+  out.innerHTML = '';
+
+  say('tab visible', !document.hidden,
+      `visibilityState=${document.visibilityState} hasFocus=${document.hasFocus()}`);
+
+  // Every file: downloads, serves ranges, and loads in a media element.
+  let a = null;
+  for (const [id, src] of FILES) {
+    try {
+      const r = await fetch(src);
+      const b = await r.blob();
+      say(`${id}: downloads`, r.ok && b.size > 0,
+          `status=${r.status} type=${r.headers.get('content-type')} bytes=${b.size}`);
+    } catch (e) { say(`${id}: downloads`, false, e.message); }
+
+    try {
+      const r = await fetch(src, { headers: { Range: 'bytes=0-1023' } });
+      say(`${id}: server supports Range (206)`, r.status === 206,
+          `status=${r.status} content-range=${r.headers.get('content-range') || 'none'}`);
+    } catch (e) { say(`${id}: server supports Range (206)`, false, e.message); }
+
+    const el = new Audio();
+    el.preload = 'auto';
+    el.src = src;
+    const meta = await new Promise(res => {
+      el.addEventListener('loadedmetadata', () => res('ok'));
+      el.addEventListener('error', () => res('error code ' + (el.error && el.error.code)));
+      el.load();
+      setTimeout(() => res(`TIMEOUT readyState=${el.readyState} networkState=${el.networkState}`), 8000);
+    });
+    say(`${id}: <audio> loads metadata`, meta === 'ok',
+        meta === 'ok' ? `duration=${el.duration.toFixed(1)}s` : meta);
+    if (id === 'music') a = el;
+  }
+
+  // 4. <audio> actually plays -- does the clock move?
+  let playDetail = '';
+  let played = false;
+  try {
+    a.volume = 0.34;
+    await a.play();
+    const t0 = a.currentTime;
+    await new Promise(r => setTimeout(r, 1500));
+    played = a.currentTime > t0;
+    playDetail = `clock ${t0.toFixed(2)} -> ${a.currentTime.toFixed(2)} (paused=${a.paused})`;
+  } catch (e) { playDetail = e.name + ': ' + e.message; }
+  say('<audio> plays (clock advances)', played, playDetail);
+  say('  >>> DID YOU HEAR MUSIC JUST NOW?', null, 'if the clock advanced but you heard nothing, it is the system/tab volume');
+  a.pause();
+
+  // 5. Web Audio decode + real output measurement
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new Ctx();
+    await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 2000))]);
+    say('AudioContext running', ctx.state === 'running', `state=${ctx.state}`);
+
+    const buf = await ctx.decodeAudioData(await (await fetch(SRC)).arrayBuffer());
+    say('Web Audio decodes the file', buf.duration > 0,
+        `duration=${buf.duration.toFixed(1)}s ch=${buf.numberOfChannels} sr=${buf.sampleRate}`);
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const an = ctx.createAnalyser();
+    const g = ctx.createGain();
+    g.gain.value = 0.34;
+    src.connect(g).connect(an); an.connect(ctx.destination);
+    src.start(0, 30);                       // 30s in, where the track is loud
+    await new Promise(r => setTimeout(r, 1200));
+    const d = new Float32Array(an.fftSize);
+    an.getFloatTimeDomainData(d);
+    let peak = 0;
+    for (const v of d) peak = Math.max(peak, Math.abs(v));
+    src.stop();
+    say('Web Audio produces signal', peak > 0.001, `peak amplitude=${peak.toFixed(4)}`);
+  } catch (e) { say('Web Audio path', false, e.name + ': ' + e.message); }
+
+  out.insertAdjacentHTML('beforeend',
+    '<div class="row" style="margin-top:1rem;border:0">Copy this whole block back to Claude.</div>');
+});
+</script>

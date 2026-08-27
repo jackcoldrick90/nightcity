@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <canvas id="game"></canvas>
+
+    <!-- The title menu. Real buttons rather than something drawn into the
+         canvas, so they can be clicked, tabbed to and read by a screen reader. -->
+    <nav class="menu" id="menu">
+      <button class="mbtn" id="btn-start" autofocus>START</button>
+      <button class="mbtn ghost" id="btn-about">ABOUT</button>
+    </nav>
+  </main>
+  <footer class="legend">
+    <span><b>A</b> <b>D</b> move</span>
+    <span><b>Shift</b> run</span>
+    <span><b>Space</b> jump</span>
+    <span><b>E</b> interact</span>
+    <span><b>M</b> mute</span>
+    <span><b>`</b> debug</span>
+  </footer>
+
+  <div class="about" id="about" hidden>
+    <article class="about-panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
+      <button class="about-close" id="about-close" aria-label="Close">&#215;</button>
+      <h2 id="about-title">How this was made</h2>
+      <p class="lede">A side-scrolling city that never ends, built as an experiment in
+        how much life you can give a picture that is mostly standing still.</p>
+
+      <h3>Everything is drawn twice</h3>
+      <p>The world is painted onto a canvas just <b>320&#215;180 pixels</b> &mdash; then blown
+        up four times to fill the screen with smoothing switched off. That second step is
+        the whole trick. Every pixel becomes a crisp 4&#215;4 block and nothing can ever land
+        on half a pixel. Draw straight onto a big canvas instead and you get soft, shimmering
+        edges the moment anything moves. Pixel art isn't a filter you apply; it's a
+        resolution you commit to.</p>
+
+      <h3>A street with no end</h3>
+      <p>The city is seven layers deep, and each layer is a handful of tiles repeated
+        forever in both directions. Walk far enough and you'll meet the same building again
+        &mdash; but never the same <i>lit</i> building. Each tile asks a seeded random number
+        generator "what am I?", using its own position as the seed. Tile 400 always has
+        exactly the same windows lit as tile 400, and different ones from tile 12, even
+        though both are painted from the same artwork. The city stays consistent without
+        anyone having to remember it.</p>
+      <p>For that to work, any tile has to be able to follow any other. So the outer
+        <b>8 pixels of every tile are left empty</b> &mdash; a gutter &mdash; and no drawing
+        ever runs up to the join. You can't see the seams because there is nothing at them.</p>
+
+      <h3>Depth by speed, and by colour</h3>
+      <p>The layers scroll at different rates: the sky doesn't move at all, distant towers
+        creep, the railings in front of you fly past. That's parallax, and it's the oldest
+        trick there is. Less obvious is that distance has to change <i>colour</i> too. Far
+        layers get a wash of haze that lifts their shadows and mutes their contrast, the way
+        real air does across a mile of city. Get it the wrong way round &mdash; distance
+        darker than the foreground &mdash; and the whole image goes flat instantly.</p>
+
+      <h3>The lights aren't drawn on</h3>
+      <p>Nobody marked where the windows are. A tool reads each piece of artwork and finds
+        the rectangles that are darker than the wall around them; those are windows. The
+        same pass finds rooftop parapets to hang signs from, ledges for pigeons to land on,
+        and shop fronts to spill light onto the wet pavement. The city's behaviour comes out
+        of its own picture, which means redrawing a building gives it new windows for free.</p>
+
+      <h3>Ninety percent still</h3>
+      <p>The target was that roughly a tenth of the screen is changing at any moment and the
+        rest is perfectly static. It sounds unambitious. It is the entire difference between
+        a city at night and a screensaver. Motion is <i>measured</i> rather than guessed
+        &mdash; the share of screen area that genuinely changes between frames while you're
+        standing still &mdash; and it currently sits near 15%, having been pushed up on
+        purpose to make the traffic feel busier.</p>
+
+      <h3>Legs that don't skate</h3>
+      <p>The walk cycle doesn't run at a fixed frame rate. It advances according to how far
+        the character has actually travelled, divided by his stride length. Speed up and the
+        cadence speeds up with him; slow down and it slows. Drive it from a timer instead
+        and the feet slide along the ground like a badly dubbed film. The footstep sounds
+        and the little puffs of dust hang off those same contact moments, so a step is heard
+        exactly when a foot is planted &mdash; there's no second clock to drift out of
+        time with the legs.</p>
+
+      <h3>Two kinds of sound</h3>
+      <p>Music and atmosphere stream from long files looping underneath everything. Short
+        sounds &mdash; footsteps, a siren, a bus &mdash; are handled separately, because they
+        have to overlap without cutting each other off.</p>
+      <p>Looping music seamlessly is harder than it sounds, and each of the three background
+        tracks needed a different answer, decided by the recording rather than chosen. The
+        song fades itself out at the end, so the next play begins five seconds early and
+        rides in over that fade &mdash; the record's own ending does the crossfade. The rain
+        fades at both ends, so its two ends simply cross each other. The city ambience fades
+        at neither and would otherwise stop dead, so it has to be faded down by hand.</p>
+
+      <h3>Where the art came from</h3>
+      <p>Every image started as a written prompt, and none went straight into the game.
+        Image generators cannot actually produce pixel art &mdash; they produce a large
+        picture that resembles it, with blocks <i>roughly</i> square and colours
+        <i>roughly</i> right. "Roughly" is fatal at four times magnification: a block 3.8
+        pixels wide instead of 4 is a ragged edge, and a colour two shades off is a patch
+        that visibly doesn't belong. So everything passes through a conforming tool that
+        snaps the art to the pixel grid, forces every colour onto a locked 23-colour palette,
+        hardens the transparency and checks the gutter rule &mdash; then prints the numbers,
+        so a bad generation is something you can measure instead of a vague feeling that
+        something looks off.</p>
+
+      <h3>The bus</h3>
+      <p>Most of these systems run alongside each other without ever noticing each other;
+        the traffic has no idea the pavement exists. The bus is the exception. It reads the
+        very same data that decides where the shelters are placed, picks the next one ahead
+        of it, eases to a stop, waits a few seconds with its air brakes hissing, and pulls
+        away. It's a small thing. It's also the moment the city stops being several effects
+        layered on top of one another and starts being a place.</p>
+
+      <p class="sign-off">Made with pixels, patience, and a great deal of measuring.</p>
+    </article>
+  </div>
+
+  <!-- Touch controls. Hidden entirely unless the device has a coarse pointer,
+       so a desktop browser never sees them. -->
+  <div class="touch">
+    <div class="cluster move">
+      <button class="tbtn" data-act="left"  aria-label="Move left">&#9664;</button>
+      <button class="tbtn" data-act="right" aria-label="Move right">&#9654;</button>
+    </div>
+    <div class="cluster act">
+      <button class="tbtn interact" data-act="interact" aria-label="Interact">E</button>
+      <button class="tbtn" data-act="jump" aria-label="Jump">&#9650;</button>
+    </div>
+    <button class="tbtn mute" data-act="mute" aria-label="Mute">&#9834;</button>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>

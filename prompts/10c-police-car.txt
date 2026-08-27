@@ -1,0 +1,59 @@
+# 10c - Police car
+# SAVE THE IMAGE AS:  raw/car_5.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+A single police car in flat side profile, facing right, centred on a fully
+transparent background, and nothing else in the image.
+
+The car is 304 pixels wide and 104 tall, drawn at a logical size of 76 by 26
+pixels — a saloon, slightly boxier than an ordinary car. Body in #211d3a with
+a large flat #2e2a4a door panel along the middle of the side.
+
+Across that door panel, the word POLICE in #e8f0ff: bold blocky capitals,
+filling most of the panel, thick heavy strokes with no thin parts. Simple
+letter shapes only — no serifs, no outline, no italics, no badge, no crest.
+
+On the roof, a light bar sitting clearly proud of the roofline: a small dark
+#16142b housing with a #ff5fa2 lamp at its left end and a #4fe3ff lamp at its
+right end, each a solid 8x8 block.
+
+The side windows are one dark #16142b shape. Inside, in silhouette only, the
+head and shoulders of a driver in #211d3a. No face, no features, no skin tone.
+
+A single 4x4 block of #ffd98a at the front for the headlight, and a single
+4x4 block of #ff5fa2 at the rear for the taillight, both at bumper height near
+the bottom of the body.
+
+Colour discipline, which the engine depends on: the ONLY warm pixels are the
+headlight. The ONLY cyan is the right roof lamp. Pink appears exactly twice —
+the left roof lamp up top, and the taillight down at the bumper — and nowhere
+in between. Everything else uses the dark colours named above.
+
+Flat colour only. No metal, no chrome, no bevels, no gradients, no
+reflections, no highlights, no perspective, no 3D. No light beams, no glow, no
+halo, no motion blur, no ground shadow.

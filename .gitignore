@@ -1,0 +1,7 @@
+# Source generations and the retired audio kit: ~30MB of material the game
+# never loads. The conformed results in assets/ are what actually ship.
+raw/
+
+.DS_Store
+node_modules/
+.vercel

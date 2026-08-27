@@ -1,0 +1,45 @@
+# 04 - Far skyline
+# SAVE THE IMAGE AS:  raw/far.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+Distant city towers seen as flat silhouettes, on a fully transparent
+background. Nothing above them, no sky — only the buildings.
+
+These are VERY TALL SKYSCRAPERS far away — 30 to 50 storeys. They must be much
+taller than an ordinary street building: their tops reach into the top quarter
+of the image, and they tower over anything a person would walk past.
+
+A row of simple flat-topped rectangular towers of varying widths and heights,
+standing on a common baseline at the bottom of the artwork. The tallest towers
+reach row 200; the shortest reach row 500. Nothing is shorter than that.
+Use only #1c1a38 and #262244, alternating between neighbouring towers so they
+read as separate masses.
+
+No windows, no lights, no detail of any kind — these are pure silhouettes at
+a great distance. No aerials, no water towers. Everything above the tower tops
+is transparent. Leave the leftmost 32 and rightmost 32 pixels empty.

@@ -1,0 +1,51 @@
+# 08b - Foreground foliage
+# SAVE THE IMAGE AS:  raw/foliage.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+Four separate plant silhouettes, side by side on one fully transparent
+background, on a strict grid: cells at columns 0-191, 192-383, 384-575,
+576-767. Everything from column 768 rightwards is transparent.
+
+Every plant is drawn in flat #0a0818 and no other colour whatsoever. Pure
+black silhouette: no shading, no highlights, no outline, no interior detail,
+no texture, no leaves picked out individually, no trunk markings. A shape
+against nothing, as if lit from behind.
+
+Each plant stands on the bottom edge of its own cell and rises from it —
+nothing floats, and there is no ground, soil, pot, base or shadow drawn.
+
+Cell 1: a tall bare tree, a slim trunk with a few sparse branches.
+Cell 2: a broad leafy tree, a rounded mass of foliage on a short trunk.
+Cell 3: a low rounded shrub, wider than it is tall.
+Cell 4: a cluster of three tall thin grasses or reeds of different heights.
+
+Keep the outlines chunky and simple. At the size these end up, thin twigs
+disappear and fine leaf edges turn to noise — shapes must read from their
+outline alone.
+
+No colour, no gradients, no glow, no text.

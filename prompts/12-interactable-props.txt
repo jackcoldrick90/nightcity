@@ -1,0 +1,46 @@
+# 12 - Interactable props
+# SAVE THE IMAGE AS:  raw/props.png
+#
+# Paste everything below this line into ChatGPT as one message.
+# --------------------------------------------------------------------
+
+Pixel art, night city, side-scrolling video game asset.
+
+Output size exactly 1536 x 1024 pixels.
+
+Draw at a logical resolution of 384 x 256. Every art pixel must be a solid
+4 x 4 block of one colour, aligned to a strict grid starting at the top-left
+corner. No anti-aliasing, no gradients within a block, no soft or feathered
+edges, no semi-transparent pixels, no blur, no bloom, no glow, no drop
+shadows, no outer shading.
+
+Use ONLY these colours, exactly, no others and no intermediate shades:
+#0b0f2a #1a1b3d #2d2450 #4a3060 #1c1a38 #262244 #2a2547 #342d55 #211d3a
+#2c2648 #3a3158 #16142b #201d38 #2e2a4a #1e1a35 #ffd98a #8ad4ff #ffb54a
+#e8f0ff #fff4d6 #ff5fa2 #4fe3ff #0a0818
+
+Flat limited-palette shading only — large flat areas of one colour, with hard
+edges between them. Dithering is allowed only as a deliberate checkerboard of
+two palette colours, never as noise.
+
+No text, no letters, no numbers, no logos, no signatures, no watermark. No
+border, no frame, no vignette, no caption. Fill the entire canvas edge to
+edge with the artwork itself.
+
+Three objects, each drawn twice — dormant then active — laid out side by side
+in six equal cells on one fully transparent background. Each cell is 64 pixels
+wide and 104 tall, on a strict grid starting at the left edge. Everything from
+column 384 rightwards is transparent.
+
+Cells 1 and 2: a shop doorway. A recessed door frame in #211d3a with a glass
+panel. Dormant: the panel is #1e1a35. Active: the panel is #ffd98a.
+Cells 3 and 4: a vending machine. A tall cabinet in #3a3158 with a display
+window. Dormant: the window is #1e1a35. Active: the window is #4fe3ff.
+Cells 5 and 6: a seated street busker with an instrument. Figure in #2c2648,
+face in #ffd98a. Dormant: the instrument is #3a3158. Active: it is #ff5fa2.
+
+Within each pair the two cells must be pixel-for-pixel identical except for the
+one element named. Every object stands on the bottom edge of its cell. No glow.
+
+Draw the subject as large as it will go, filling most of the canvas. It is
+reduced to its final size afterwards, so bigger is better here.
