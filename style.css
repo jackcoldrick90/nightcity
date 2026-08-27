@@ -84,6 +84,13 @@ body.is-touch .legend { display: none; }
 
 body.is-touch { touch-action: manipulation; }
 
+body.is-touch #game,
+body.is-touch .touch {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .cluster {
   position: absolute;
   bottom: max(1.1rem, env(safe-area-inset-bottom));
@@ -107,6 +114,12 @@ body.is-touch { touch-action: manipulation; }
   border-radius: 10px;
   touch-action: none;             /* no scroll or pinch starting on a button */
   -webkit-tap-highlight-color: transparent;
+  /* A long press on a button was raising the iOS "Copy / Look Up / Search with
+     Google" callout over the game. `user-select` alone does not stop it --
+     -webkit-touch-callout is the property that suppresses the callout itself,
+     and Safari needs the prefixed selection rule as well as the standard one. */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   user-select: none;
   display: flex;
   align-items: center;

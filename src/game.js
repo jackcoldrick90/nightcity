@@ -139,6 +139,9 @@ function initTouch() {
     };
     btn.addEventListener('pointerup', release);
     btn.addEventListener('pointercancel', release);
+    // Android raises its own long-press menu through a different route than the
+    // iOS callout, so the CSS is not enough on its own.
+    btn.addEventListener('contextmenu', e => e.preventDefault());
   }
 }
 

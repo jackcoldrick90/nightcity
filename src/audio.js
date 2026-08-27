@@ -118,6 +118,62 @@ const SFX = {
   },
 };
 
+/**
+ * Volume, routed through Web Audio rather than the media element.
+ *
+ * iOS Safari makes HTMLMediaElement.volume READ-ONLY. Assigning to it does
+ * nothing whatsoever, and throws nothing either -- it just silently keeps
+ * playing at full level. That is not only a dead mute button: it takes the
+ * entire mix with it, so music, rain, ambience and footsteps all play at 100%
+ * on top of each other instead of at their intended levels.
+ *
+ * A GainNode is honoured on every platform. The element still streams the file,
+ * so nothing is decoded into memory; only the volume control moves into the
+ * audio graph. Where Web Audio is unavailable we fall back to el.volume, which
+ * is no worse than before.
+ */
+let actx = null;
+let actxDead = false;
+
+function context() {
+  if (actx || actxDead) return actx;
+  const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext;
+  if (!Ctx) { actxDead = true; return null; }
+  try { actx = new Ctx(); } catch { actxDead = true; }
+  return actx;
+}
+
+/** Wire one element into the graph. Safe to call repeatedly; only acts once. */
+function route(el) {
+  if (el.gainNode !== undefined) return el.gainNode;
+  const c = context();
+  if (!c) { el.gainNode = null; return null; }
+  try {
+    const src = c.createMediaElementSource(el);
+    const g = c.createGain();
+    g.gain.value = 0;
+    src.connect(g).connect(c.destination);
+    el.volume = 1;              // wide open; the gain node does the work now
+    el.gainNode = g;
+  } catch {
+    el.gainNode = null;         // already routed elsewhere, or unsupported
+  }
+  return el.gainNode;
+}
+
+function setLevel(el, v) {
+  const g = el.gainNode !== undefined ? el.gainNode : route(el);
+  if (g) g.gain.value = v;
+  else el.volume = v;
+}
+
+/** The autoplay policy suspends a fresh context until a gesture unblocks it. */
+function resume() {
+  const c = context();
+  if (c && c.state === 'suspended') c.resume().catch(() => {});
+}
+
+
 class Track {
   constructor(cfg) {
     Object.assign(this, cfg);
@@ -136,7 +192,6 @@ class Track {
     const el = new Audio(this.src);
     el.preload = 'auto';
     el.loop = false;        // handled here, so a pass can overlap its successor
-    el.volume = 0;
     return { el, gain: 0, rate: 0, handedOver: false };
   }
 
@@ -155,6 +210,7 @@ class Track {
    */
   start() {
     if (this.playing) return;
+    resume();
     this.armed = true;
     this.attempts++;
     this.play(this.voices[this.active]);
@@ -168,7 +224,7 @@ class Track {
     // Before metadata arrives this only sets the default start position, and on
     // some engines it throws. Neither should take the soundtrack down.
     try { v.el.currentTime = 0; } catch { /* not loaded yet */ }
-    v.el.volume = 0;
+    setLevel(v.el, 0);
     const p = v.el.play();
     if (p && p.then) {
       p.then(() => { this.playing = true; this.error = null; })
@@ -186,7 +242,7 @@ class Track {
         v.gain = Math.min(1, Math.max(0, v.gain + v.rate * dt));
         if (v.gain === 0 || v.gain === 1) v.rate = 0;
       }
-      v.el.volume = this.muted ? 0 : v.gain * this.level;
+      setLevel(v.el, this.muted ? 0 : v.gain * this.level);
     }
 
     const cur = this.voices[this.active];
@@ -213,7 +269,7 @@ class Track {
 
   setMuted(m) {
     this.muted = m;
-    for (const v of this.voices) v.el.volume = m ? 0 : v.gain * this.level;
+    for (const v of this.voices) setLevel(v.el, m ? 0 : v.gain * this.level);
   }
 
   get state() {
@@ -264,7 +320,7 @@ export class Soundtrack {
     el.busy = true;
     try { el.currentTime = cfg.from || 0; } catch { /* not loaded yet */ }
     el.playbackRate = rate;
-    el.volume = this.muted ? 0 : cfg.level * gain;
+    setLevel(el, this.muted ? 0 : cfg.level * gain);
     const p = el.play();
     if (p && p.catch) p.catch(() => { /* blocked; the game does not care */ });
     this.shots.push({ el, cfg, t: 0, gain });
@@ -281,7 +337,7 @@ export class Soundtrack {
       s.t += dt;
       const left = s.cfg.play - s.t;
       const g = left < s.cfg.fade ? Math.max(0, left / s.cfg.fade) : 1;
-      s.el.volume = this.muted ? 0 : g * s.cfg.level * s.gain;
+      setLevel(s.el, this.muted ? 0 : g * s.cfg.level * s.gain);
       if (left <= 0) { s.el.pause(); s.el.busy = false; this.shots.splice(i, 1); }
     }
   }
@@ -289,11 +345,17 @@ export class Soundtrack {
   setMuted(m) {
     this.muted = m;
     for (const t of this.tracks) t.setMuted(m);
-    for (const s of this.shots) s.el.volume = m ? 0 : s.cfg.level * s.gain;
+    for (const s of this.shots) setLevel(s.el, m ? 0 : s.cfg.level * s.gain);
+  }
+
+  /** True when volume is going through Web Audio rather than el.volume. */
+  get routed() {
+    const el = this.tracks[0] && this.tracks[0].voices[0].el;
+    return !!(el && el.gainNode);
   }
 
   get state() {
-    return (this.muted ? 'MUTED ' : '') +
+    return (this.muted ? 'MUTED ' : '') + (this.routed ? '' : 'unrouted ') +
       this.tracks.map(t => `${t.id} ${t.state}`).join('  ') +
       (this.shots.length ? `  sfx:${this.shots.length}` : '');
   }
