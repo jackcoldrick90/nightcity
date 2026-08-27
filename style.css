@@ -23,6 +23,38 @@ body {
   padding: 1rem;
 }
 
+.site-nav {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.site-nav a {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  /* A comfortable tap target on a phone without looking like a button on a
+     desktop, where it should stay quiet and out of the way. */
+  min-height: 34px;
+  line-height: 18px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--ink);
+  border-color: var(--dim);
+  outline: none;
+}
+
 .stage {
   position: relative;
   display: flex;

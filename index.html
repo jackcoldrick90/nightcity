@@ -10,6 +10,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Sits in normal flow above the stage rather than floating over it, so it
+       cannot overlap the canvas at any window size or aspect ratio. -->
+  <header class="site-nav">
+    <a href="https://jackcoldrick.com">&#8592; jackcoldrick.com</a>
+  </header>
+
   <main class="stage">
     <canvas id="game"></canvas>
 
