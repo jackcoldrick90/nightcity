@@ -8,6 +8,8 @@
 // Props sit on the street plane (parallax 1), independent of the tile grid, so
 // a hotspot's world x is just a world x.
 
+import { GROUND_Y } from './layers.js';
+
 export const PROP_W = 16;
 export const PROP_H = 26;
 
@@ -71,11 +73,11 @@ export class Hotspots {
       if (x < -PROP_W || x > 320) continue;
       // Cross-fade the dormant and active cells rather than picking one, so
       // the reaction is continuous with the proximity ease.
-      ctx.drawImage(img, h.prop * 2 * PROP_W, 0, PROP_W, PROP_H, x, 150 - PROP_H, PROP_W, PROP_H);
+      ctx.drawImage(img, h.prop * 2 * PROP_W, 0, PROP_W, PROP_H, x, GROUND_Y - PROP_H, PROP_W, PROP_H);
       if (s.active > 0.01) {
         ctx.save();
         ctx.globalAlpha = s.active;
-        ctx.drawImage(img, (h.prop * 2 + 1) * PROP_W, 0, PROP_W, PROP_H, x, 150 - PROP_H, PROP_W, PROP_H);
+        ctx.drawImage(img, (h.prop * 2 + 1) * PROP_W, 0, PROP_W, PROP_H, x, GROUND_Y - PROP_H, PROP_W, PROP_H);
         ctx.restore();
       }
     }

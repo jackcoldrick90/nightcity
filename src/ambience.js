@@ -225,8 +225,8 @@ const HAZE_TOP = 40 + VSHIFT;         // view row the wash starts fading in from
 // Two heights: one drifting across the rooftops, one low in the foreground. The
 // foreground one moves faster, because it is nearer.
 const SMOG = {
-  sky:    { n: 7, y: [30, 120], h: [16, 44], drift: [1.2, 3.4], a: [0.16, 0.30] },
-  ground: { n: 5, y: [136, 178], h: [12, 28], drift: [3.5, 8],  a: [0.14, 0.26] },
+  sky:    { n: 7, y: [30 + VSHIFT, 120 + VSHIFT], h: [16, 44], drift: [1.2, 3.4], a: [0.16, 0.30] },
+  ground: { n: 5, y: [136 + VSHIFT, 178 + VSHIFT], h: [12, 28], drift: [3.5, 8],  a: [0.14, 0.26] },
 };
 // Lighter than the sky it drifts over. At the first pass this was the sky's own
 // horizon colour, which measured a lift of two luminance points out of 255 --
@@ -245,7 +245,7 @@ const SMOG_RGB = '122, 104, 150';
 // a light downwards, it does not copy it. The wobble is a slow sine per source,
 // which is what stops a column of colour reading as a solid painted stripe.
 const REFLECT_TOP = 160 + VSHIFT;  // the asphalt begins here
-const REFLECT_BOTTOM = 180;
+const REFLECT_BOTTOM = 180 + VSHIFT;
 const REFLECT_ALPHA = 0.30;
 const REFLECT_WOBBLE = 1.6;     // px of sideways sway
 // A lit shop window is a lamp, and the pavement in front of it should read as
